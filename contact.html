@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>contact | doula diya</title>
+  <link rel="preload" href="fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Karla-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">doula diya</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">home</a>
+      <a href="services.html">services</a>
+      <a href="contact.html" aria-current="page">contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="block block--white" aria-labelledby="contact-heading">
+      <div class="contact-intro">
+        <h1 id="contact-heading">Contact</h1>
+        <p>Interested in a free 30 minute consultation? We’ll spend time getting to know about one another, to discuss your needs and desires, and see if we’re the right fit.</p>
+      </div>
+    </section>
+
+    <section class="block block--blush" aria-label="Contact form">
+      <form class="contact-form" name="contact" method="POST" action="/thank-you.html" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="subject" value="New consultation request from doula diya website">
+        <p class="hp" aria-hidden="true">
+          <label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="first-name">First Name<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="last-name">Last Name<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+          </div>
+
+          <div class="field">
+            <label for="pronouns">Pronouns<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="pronouns" name="pronouns" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address<span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="due-date">Estimated due date<span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="due-date" name="due_date" required>
+          </div>
+          <div class="field">
+            <label for="location">Where are you located?<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="location" name="location" autocomplete="address-level2" required>
+          </div>
+
+          <div class="field">
+            <label for="birth-location">Location of birth<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="birth-location" name="birth_location" required>
+          </div>
+          <div class="field">
+            <label for="provider">Provider Name (Midwife or OBGYN practice)<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="provider" name="provider" required>
+          </div>
+
+          <fieldset class="field field--full">
+            <legend>I’m interested in<span class="req" aria-hidden="true">*</span></legend>
+            <label class="choice">
+              <input type="checkbox" name="interested_in" value="Birth support">
+              <span>Birth support</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="interested_in" value="Postpartum support">
+              <span>Postpartum support</span>
+            </label>
+          </fieldset>
+
+          <div class="field field--full">
+            <label for="message">Message<span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <p class="form-note field--full">* Required</p>
+
+          <div class="field--full">
+            <button class="submit-btn" type="submit">Send</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="block block--teal end-block">
+    <h2>doula diya</h2>
+    <p>Compassionate, evidence-based, and non-judgemental support for all parents.</p>
+    <a class="email" href="mailto:diya@douladiya.com">diya@douladiya.com</a>
+  </footer>
+
+  <script>
+    // Require at least one "I'm interested in" box to be ticked
+    (function () {
+      var boxes = document.querySelectorAll('input[name="interested_in"]');
+      function check() {
+        var any = Array.prototype.some.call(boxes, function (b) { return b.checked; });
+        boxes[0].setCustomValidity(any ? '' : 'Please choose at least one option.');
+      }
+      Array.prototype.forEach.call(boxes, function (b) { b.addEventListener('change', check); });
+      check();
+    })();
+  </script>
+</body>
+</html>
