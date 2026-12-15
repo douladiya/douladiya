@@ -2,7 +2,7 @@
    doula diya — styles.css
    ========================================================= */
 
-/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+/* ---------- Fonts ---------- */
 @font-face {
   font-family: "Karla";
   font-weight: 400;
@@ -103,7 +103,6 @@ a { color: inherit; }
 .block--teal  { background: var(--teal); }
 .block--mist  { background: var(--mist); }
 
-/* Centered, readable column used by most text sections */
 .faq,
 .services-content,
 .contact-intro,
@@ -115,8 +114,10 @@ a { color: inherit; }
 /* ---------- Photo + wrapped text (home page) ---------- */
 .photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background: #d9d9d9;           /* placeholder until you add a photo */
+  height: auto;
+  aspect-ratio: 3 / 4;           
+  object-fit: cover;
+  background: #d9d9d9;           /* placeholder */
   display: block;
 }
 .placeholder-photo {
@@ -186,7 +187,7 @@ a { color: inherit; }
 }
 .badges img {
   display: block;
-  width: 100%;      /* both badges fill the column, so they match in width */
+  width: 100%;      
   height: auto;
   border-radius: 0;
 }
@@ -263,7 +264,7 @@ a { color: inherit; }
 }
 .submit-btn:hover { background: var(--white); color: var(--black); }
 
-.hp { position: absolute; left: -9999px; }   /* bot trap — keep hidden */
+.hp { position: absolute; left: -9999px; }   
 
 /* ---------- Footer block ---------- */
 .end-block { text-align: center; }
@@ -279,11 +280,11 @@ a { color: inherit; }
   .wrap-content--right .photo {
     float: none;
     width: 100%;
-    margin: 0 0 20px;
-    aspect-ratio: 4 / 3;
+    max-width: 480px;            
+    margin: 0 auto 20px;
   }
   .wrap-content p { text-align: left; }
   .form-grid { grid-template-columns: 1fr; }
   .credentials { grid-template-columns: 1fr; }
-  .badges { max-width: 260px; }
+  .badges { max-width: 420px; margin: 0 auto; }   
 }
